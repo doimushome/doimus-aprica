@@ -1,0 +1,29 @@
+{
+  "schema": {
+    "type": "object",
+    "properties": {
+      "geociv": {
+        "title": "Geo-Civic ID (geociv)",
+        "type": "integer",
+        "required": true,
+        "helpUrl": "https://www.apricaspa.it/it/bergamo/servizi/raccolta-differenziata",
+        "description": "Your address's Aprica Geo-Civic ID."
+      },
+      "pollInterval": {
+        "title": "Poll Interval (minutes)",
+        "type": "integer",
+        "default": 60,
+        "minimum": 15,
+        "advanced": true,
+        "description": "How often to check the waste calendar, in minutes."
+      },
+      "timezone": {
+        "title": "Timezone (IANA)",
+        "type": "string",
+        "default": "Europe/Rome",
+        "description": "IANA timezone of your collection area."
+      }
+    },
+    "required": ["geociv"]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "doimus-aprica",
+  "version": "0.1.0",
+  "description": "Doimus plugin for Aprica waste collection calendar — shows countdown days until next collection for each waste type",
+  "license": "MIT",
+  "author": "Matteo Crippa",
+  "main": "index.js",
+  "doimus": {
+    "type": "native",
+    "host": "shared",
+    "test_action": "testConfig"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doimushome/doimus-aprica.git"
+  },
+  "bugs": "https://github.com/doimushome/doimus-aprica/issues",
+  "homepage": "https://github.com/doimushome/doimus-aprica#readme"
+}
