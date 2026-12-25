@@ -140,19 +140,9 @@ module.exports = {
 
           if (dayFmt.format(new Date(date)) < todayKey) continue;
 
-          if (!byType.has(desc)) {
-            byType.set(desc, {
-              desc,
-              date,
-              note: item.note,
-            });
-            continue;
-          }
-
           const current = byType.get(desc);
-          if (date < current.date) {
-            current.date = date;
-            current.note = item.note;
+          if (!current || date < current.date) {
+            byType.set(desc, { desc, date, note: item.note });
           }
         }
 
@@ -164,7 +154,7 @@ module.exports = {
           seenIds.add(deviceId);
 
           const daysUntil =
-            (Date.parse(dayFmt.format(new Date(info.date))) - Date.parse(dayFmt.format(new Date(now)))) / DAY_MS;
+            (Date.parse(dayFmt.format(new Date(info.date))) - Date.parse(todayKey)) / DAY_MS;
 
           const state = {
             next_collection: info.date,
@@ -197,8 +187,7 @@ module.exports = {
         // Drop waste types that disappeared from the calendar from our in-memory
         // set so they get re-registered if they come back. Stale device rows are
         // retired by the hub's cleanup sweep on the next plugin restart.
-        const staleIds = [...registeredDeviceIds].filter((id) => !seenIds.has(id));
-        for (const id of staleIds) registeredDeviceIds.delete(id);
+        for (const id of [...registeredDeviceIds]) if (!seenIds.has(id)) registeredDeviceIds.delete(id);
 
         lastFetchTime = Date.now();
 
